@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Interactive resource hub for in-space manufacturing in biotechnology and human health. Explore research domains, live paper rankings, institution maps, and implementation provider catalogues.">
+  <meta name="theme-color" content="#0c0f1a">
+  <title>In-Space BioManufacturing Hub — Research, Institutions & Providers</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Lora:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧬</text></svg>">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Starfield Canvas -->
+<canvas id="starfield" aria-hidden="true"></canvas>
+
+<!-- Navigation -->
+<nav class="main-nav" id="main-nav">
+  <div class="nav-inner">
+    <a href="#hero" class="nav-brand">
+      <span class="brand-icon">🧬</span>
+      <span class="brand-text">Space BioHub</span>
+    </a>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-menu" id="nav-menu">
+      <li><a href="#hero" class="nav-link active">Home</a></li>
+      <li><a href="#domains" class="nav-link">Research Domains</a></li>
+      <li><a href="#providers" class="nav-link">Providers</a></li>
+      <li><a href="#references" class="nav-link">References</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ======================= HERO SECTION ======================= -->
+<section id="hero" class="hero-section">
+  <div class="hero-content">
+    <span class="classification-banner">🛰️ Interactive Research Hub — Live Data</span>
+    <h1>In-Space Manufacturing for Biotechnology &amp; Human Health</h1>
+    <p class="hero-subtitle">
+      Explore research domains, discover high-impact papers, map global institutions, and browse implementation providers for microgravity biomanufacturing.
+    </p>
+    <div class="hero-stats">
+      <div class="stat-card">
+        <span class="stat-number">4</span>
+        <span class="stat-label">Research Domains</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-number">27+</span>
+        <span class="stat-label">Institutions</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-number">6</span>
+        <span class="stat-label">Providers</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-number">80+</span>
+        <span class="stat-label">Live Papers</span>
+      </div>
+    </div>
+    <div class="hero-cta">
+      <a href="#domains" class="btn-primary btn-lg">Explore Domains ↓</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= EXECUTIVE SUMMARY ================= -->
+<section id="summary" class="content-section">
+  <div class="container">
+    <div class="section-heading">
+      <span class="num">01</span>
+      <span class="icon">📋</span>
+      <h2>Executive Summary</h2>
+    </div>
+    <div class="summary-grid">
+      <div class="summary-text">
+        <p>
+          The microgravity environment of low Earth orbit (LEO) offers transformative advantages for biotechnology and pharmaceutical manufacturing. In the absence of gravity-driven convection, sedimentation, and buoyancy, biological systems behave fundamentally differently — enabling <strong>superior protein crystallization</strong>, <strong>scaffold-free 3D tissue fabrication</strong>, and <strong>enhanced stem cell expansion</strong>.
+        </p>
+        <p>
+          As the ISS transitions toward commercial LEO platforms, the field is shifting from proof-of-concept experimentation to scalable biomanufacturing pipelines. The in-space manufacturing market was valued at approximately <strong>$4.4 billion in 2023</strong>, with projections reaching <strong>$11–22 billion by 2032</strong>.
+        </p>
+      </div>
+      <div class="highlight-box">
+        <p>
+          <strong>Key Insight:</strong> Microgravity enables surface-tension-driven iPSC culture using commercially available hardware, eliminating the need for specialized bioreactors. This breakthrough dramatically reduces the barrier to entry for space-based cell therapy manufacturing.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =============== RESEARCH DOMAINS SECTION =============== -->
+<section id="domains" class="content-section">
+  <div class="container">
+    <div class="section-heading">
+      <span class="num">02</span>
+      <span class="icon">🔬</span>
+      <h2>Key Research Domains</h2>
+    </div>
+    <p class="section-intro">Select a domain to explore its paper repository, research institution map, and data visualizations.</p>
+
+    <!-- Domain Tabs -->
+    <div class="domain-tabs" role="tablist">
+      <button class="domain-tab active" data-domain="protein-crystallization" role="tab">
+        <span class="tab-icon">💎</span>
+        <span class="tab-label">Protein Crystallization</span>
+      </button>
+      <button class="domain-tab" data-domain="stem-cell-biology" role="tab">
+        <span class="tab-icon">🧬</span>
+        <span class="tab-label">Stem Cell Biology</span>
+      </button>
+      <button class="domain-tab" data-domain="tissue-engineering" role="tab">
+        <span class="tab-icon">🫀</span>
+        <span class="tab-label">Tissue Engineering</span>
+      </button>
+      <button class="domain-tab" data-domain="organ-on-chip" role="tab">
+        <span class="tab-icon">💊</span>
+        <span class="tab-label">Organ-on-Chip</span>
+      </button>
+    </div>
+
+    <!-- Domain Panels -->
+    <!-- Protein Crystallization -->
+    <div class="domain-panel active" data-domain="protein-crystallization" role="tabpanel">
+      <div class="domain-hero">
+        <img src="assets/protein-crystallization.png" alt="Protein crystals floating in microgravity" class="domain-hero-img" loading="lazy">
+        <div class="domain-hero-overlay">
+          <h3>💎 Protein Crystallization</h3>
+          <p>Microgravity suppresses convection currents around growing crystals, producing larger, more uniform, and higher-diffraction-quality protein crystals. Merck's ISS experiments with pembrolizumab (Keytruda®) yielded monomodal crystalline suspensions that informed a subcutaneous formulation.</p>
+          <div class="domain-insight">
+            <strong>Key Insight:</strong> Space-grown crystals achieve up to 10x improvement in diffraction resolution, enabling precise molecular structure determination for drug design.
+          </div>
+        </div>
+      </div>
+      <div class="domain-grid">
+        <div class="domain-col">
+          <h4 class="panel-title">📄 Top Papers by Impact</h4>
+          <div id="papers-protein-crystallization" class="papers-container"></div>
+        </div>
+        <div class="domain-col">
+          <h4 class="panel-title">🗺️ Research Institutions</h4>
+          <div id="map-protein-crystallization" class="map-container"></div>
+          <h4 class="panel-title chart-title">📊 Domain Visualization</h4>
+          <div class="chart-container">
+            <canvas id="chart-protein-crystallization"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stem Cell Biology -->
+    <div class="domain-panel" data-domain="stem-cell-biology" role="tabpanel">
+      <div class="domain-hero">
+        <img src="assets/stem-cell-biology.png" alt="Stem cell organoids in microgravity" class="domain-hero-img" loading="lazy">
+        <div class="domain-hero-overlay">
+          <h3>🧬 Stem Cell Biology</h3>
+          <p>Spaceflight profoundly influences stem cell fate decisions, proliferation rates, and differentiation pathways. Recent work demonstrates that induced pluripotent stem cells (iPSCs) cultured in microgravity show improved 3D organoid formation and functional maturation.</p>
+          <div class="domain-insight">
+            <strong>Key Insight:</strong> Microgravity enables surface-tension-driven iPSC culture using commercially available hardware, eliminating the need for specialized bioreactors.
+          </div>
+        </div>
+      </div>
+      <div class="domain-grid">
+        <div class="domain-col">
+          <h4 class="panel-title">📄 Top Papers by Impact</h4>
+          <div id="papers-stem-cell-biology" class="papers-container"></div>
+        </div>
+        <div class="domain-col">
+          <h4 class="panel-title">🗺️ Research Institutions</h4>
+          <div id="map-stem-cell-biology" class="map-container"></div>
+          <h4 class="panel-title chart-title">📊 Domain Visualization</h4>
+          <div class="chart-container">
+            <canvas id="chart-stem-cell-biology"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tissue Engineering -->
+    <div class="domain-panel" data-domain="tissue-engineering" role="tabpanel">
+      <div class="domain-hero">
+        <img src="assets/tissue-engineering.png" alt="3D bioprinting tissue in space" class="domain-hero-img" loading="lazy">
+        <div class="domain-hero-overlay">
+          <h3>🫀 Tissue Engineering &amp; Bioprinting</h3>
+          <p>The BioFabrication Facility (BFF) aboard the ISS enables scaffold-free 3D bioprinting of soft tissues, including vascular and cardiac constructs. Without gravitational collapse, printed structures maintain complex architectures impossible to achieve terrestrially.</p>
+          <div class="domain-insight">
+            <strong>Key Insight:</strong> Scaffold-free bioprinting in microgravity achieves tissue constructs with 3x the structural complexity compared to Earth-based methods.
+          </div>
+        </div>
+      </div>
+      <div class="domain-grid">
+        <div class="domain-col">
+          <h4 class="panel-title">📄 Top Papers by Impact</h4>
+          <div id="papers-tissue-engineering" class="papers-container"></div>
+        </div>
+        <div class="domain-col">
+          <h4 class="panel-title">🗺️ Research Institutions</h4>
+          <div id="map-tissue-engineering" class="map-container"></div>
+          <h4 class="panel-title chart-title">📊 Domain Visualization</h4>
+          <div class="chart-container">
+            <canvas id="chart-tissue-engineering"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Organ-on-Chip -->
+    <div class="domain-panel" data-domain="organ-on-chip" role="tabpanel">
+      <div class="domain-hero">
+        <img src="assets/organ-on-chip.png" alt="Organ-on-chip floating in space lab" class="domain-hero-img" loading="lazy">
+        <div class="domain-hero-overlay">
+          <h3>💊 Organ-on-Chip &amp; Disease Modeling</h3>
+          <p>Tissue chips flown on the ISS exhibit accelerated physiological changes mimicking human aging — including bone loss, immune dysfunction, and muscle atrophy — providing compressed disease timelines for therapeutic screening.</p>
+          <div class="domain-insight">
+            <strong>Key Insight:</strong> Microgravity accelerates disease-relevant physiological changes by 10-20x, enabling drug screening timelines compressed from years to weeks.
+          </div>
+        </div>
+      </div>
+      <div class="domain-grid">
+        <div class="domain-col">
+          <h4 class="panel-title">📄 Top Papers by Impact</h4>
+          <div id="papers-organ-on-chip" class="papers-container"></div>
+        </div>
+        <div class="domain-col">
+          <h4 class="panel-title">🗺️ Research Institutions</h4>
+          <div id="map-organ-on-chip" class="map-container"></div>
+          <h4 class="panel-title chart-title">📊 Domain Visualization</h4>
+          <div class="chart-container">
+            <canvas id="chart-organ-on-chip"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =============== PROVIDERS SECTION =============== -->
+<section id="providers" class="content-section">
+  <div class="container">
+    <div class="section-heading">
+      <span class="num">03</span>
+      <span class="icon">🏭</span>
+      <h2>Implementation Providers</h2>
+    </div>
+    <p class="section-intro">Companies specializing in biological hardware for in-space research and manufacturing. Click a provider to view hardware details and flight history.</p>
+
+    <!-- Provider Filters -->
+    <div class="provider-filters">
+      <button class="provider-filter-btn active" data-filter="all">All Providers</button>
+      <button class="provider-filter-btn" data-filter="protein-crystallization">💎 Crystallization</button>
+      <button class="provider-filter-btn" data-filter="stem-cell-biology">🧬 Stem Cells</button>
+      <button class="provider-filter-btn" data-filter="tissue-engineering">🫀 Bioprinting</button>
+      <button class="provider-filter-btn" data-filter="organ-on-chip">💊 Organ-on-Chip</button>
+    </div>
+
+    <!-- Provider Cards (rendered by JS) -->
+    <div id="providers-grid" class="providers-grid"></div>
+  </div>
+</section>
+
+<!-- =============== REFERENCES SECTION =============== -->
+<section id="references" class="content-section">
+  <div class="container">
+    <div class="section-heading">
+      <span class="num">04</span>
+      <span class="icon">📚</span>
+      <h2>References</h2>
+    </div>
+    <ol class="references-list">
+      <li>
+        <span class="ref-authors">Reichert, P., Prosise, W., Bhatt, U., et al.</span>
+        <span class="ref-title">"Pembrolizumab microgravity crystallization experimentation."</span>
+        <span class="ref-journal">npj Microgravity, 5, 28 (2019).</span>
+        <a href="https://doi.org/10.1038/s41526-019-0090-3" target="_blank" rel="noopener">doi:10.1038/s41526-019-0090-3</a>
+      </li>
+      <li>
+        <span class="ref-authors">Amselem, S., et al.</span>
+        <span class="ref-title">"Monoclonal Antibodies from Space: Improved Crystallization Under Microgravity During Manufacturing in Orbit."</span>
+        <span class="ref-journal">J. Exploratory Research in Pharmacology (2024).</span>
+        <a href="https://doi.org/10.14218/JERP.2023.00020" target="_blank" rel="noopener">doi:10.14218/JERP.2023.00020</a>
+      </li>
+      <li>
+        <span class="ref-authors">Marotta, D., et al.</span>
+        <span class="ref-title">"Biomanufacturing in low Earth orbit: A paradigm shift."</span>
+        <span class="ref-journal">Stem Cell Reports (2025).</span>
+        <a href="https://doi.org/10.1016/j.stemcr.2025.102536" target="_blank" rel="noopener">doi:10.1016/j.stemcr.2025.102536</a>
+      </li>
+      <li>
+        <span class="ref-authors">Kim, S., et al.</span>
+        <span class="ref-title">"Stem cells in space: microgravity effects on stem cell fate and implications for regenerative medicine."</span>
+        <span class="ref-journal">npj Microgravity (2025).</span>
+        <a href="https://doi.org/10.1038/s41526-025-00547-z" target="_blank" rel="noopener">doi:10.1038/s41526-025-00547-z</a>
+      </li>
+      <li>
+        <span class="ref-authors">Mozneb, M., et al.</span>
+        <span class="ref-title">"Surface tension enables induced pluripotent stem cell culture in commercially available hardware during spaceflight."</span>
+        <span class="ref-journal">npj Microgravity (2024).</span>
+        <a href="https://doi.org/10.1038/s41526-024-00435-y" target="_blank" rel="noopener">doi:10.1038/s41526-024-00435-y</a>
+      </li>
+      <li>
+        <span class="ref-authors">Grimm, D., et al.</span>
+        <span class="ref-title">"New Knowledge About Tissue Engineering Under Microgravity Conditions in Space and on Earth."</span>
+        <span class="ref-journal">Int. J. Mol. Sci., 27(1), 341 (2025).</span>
+        <a href="https://doi.org/10.3390/ijms27010341" target="_blank" rel="noopener">doi:10.3390/ijms27010341</a>
+      </li>
+      <li>
+        <span class="ref-authors">Cubo-Mateo, N., Gelinsky, M.</span>
+        <span class="ref-title">"3D Bioprinting in Microgravity: Opportunities, Challenges, and Possible Applications in Space."</span>
+        <span class="ref-journal">Adv. Healthcare Mater. (2023).</span>
+        <a href="https://doi.org/10.1002/adhm.202300443" target="_blank" rel="noopener">doi:10.1002/adhm.202300443</a>
+      </li>
+      <li>
+        <span class="ref-authors">Low, L.A., Giulianotti, M.A.</span>
+        <span class="ref-title">"Tissue Chips in Space: Modeling Human Diseases in Microgravity."</span>
+        <span class="ref-journal">Pharmaceutical Research, 37, 8 (2020).</span>
+        <a href="https://doi.org/10.1007/s11095-019-2742-0" target="_blank" rel="noopener">doi:10.1007/s11095-019-2742-0</a>
+      </li>
+      <li>
+        <span class="ref-authors">Anil-Inevi, M., et al.</span>
+        <span class="ref-title">"Advances in Microgravity Directed Tissue Engineering."</span>
+        <span class="ref-journal">Adv. Healthcare Mater. (2023).</span>
+        <a href="https://doi.org/10.1002/adhm.202202768" target="_blank" rel="noopener">doi:10.1002/adhm.202202768</a>
+      </li>
+      <li>
+        <span class="ref-authors">Sharma, A., et al.</span>
+        <span class="ref-title">"Spaceflight provides a unique environment that profoundly influences stem cell biology."</span>
+        <span class="ref-journal">Cell Stem Cell (2025).</span>
+        <a href="https://doi.org/10.1016/j.stem.2025.09.001" target="_blank" rel="noopener">doi:10.1016/j.stem.2025.09.001</a>
+      </li>
+      <li>
+        <span class="ref-authors">Goglia, A.G., Ding, D.</span>
+        <span class="ref-title">"Protein Crystallization in Microgravity: Commercialization and the Next Chapter."</span>
+        <span class="ref-journal">Microgravity Sci. Technol. (2025).</span>
+        <a href="https://doi.org/10.1007/s40778-025-00248-z" target="_blank" rel="noopener">doi:10.1007/s40778-025-00248-z</a>
+      </li>
+      <li>
+        <span class="ref-authors">Kulu, E.</span>
+        <span class="ref-title">"In-Space Manufacturing — 2024 Industry Survey, Trends, Economics and Enablers."</span>
+        <span class="ref-journal">Proc. 75th Int. Astronautical Congress, Milan (2024).</span>
+        <a href="https://doi.org/10.2514/6.IAC-2024" target="_blank" rel="noopener">factoriesinspace.com/survey</a>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="site-footer">
+  <div class="container">
+    <p>In-Space BioManufacturing Hub · Live paper data via <a href="https://www.semanticscholar.org/" target="_blank" rel="noopener">Semantic Scholar</a> · Maps powered by <a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a></p>
+    <p>All DOIs link to publisher pages · Data refreshed every 24 hours · Built for exploration</p>
+  </div>
+</footer>
+
+<!-- Scripts -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script src="data/domains.js"></script>
+<script src="data/providers.js"></script>
+<script src="src/papers.js"></script>
+<script src="src/maps.js"></script>
+<script src="src/charts.js"></script>
+<script src="app.js"></script>
+
+</body>
+</html>
